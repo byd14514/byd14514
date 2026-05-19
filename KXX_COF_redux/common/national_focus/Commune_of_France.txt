@@ -1,0 +1,5598 @@
+focus_tree = {
+	id = commune_of_france_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = FRA
+		}
+		
+	}
+	default = no
+	continuous_focus_position = {
+		x = 50
+		y = 1500
+	}
+	focus = {
+		id = FRA_socialist_education
+		icon = GFX_goal_FRA_artisan_education
+		cost = 3.00
+		x = 13
+		y = 0
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_socialist_education"
+			add_ideas = FRA_socialist_education_idea
+		}
+	}
+	
+	focus = {
+		id = FRA_road_to_war
+		icon = GFX_goal_FRA_jacobin_nationalism
+		cost = 3.00
+		x = 13
+		y = 0
+		relative_position_id = FRA_socialist_education
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_road_to_war"
+			add_war_support = 0.10
+			add_timed_idea = {
+				idea = FRA_to_war_idea
+				days = 230
+			}
+		}
+	}
+	focus = {
+		id = FRA_Host_the_Internationale
+		icon = GFX_goal_FRA_Internationale_Congress
+		cost = 0
+		x = 19
+		y = 0
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_Host_the_Internationale"
+			custom_effect_tooltip = FRA_will_get_bypassed_tooltip
+		}
+	}
+	focus = {
+		id = FRA_armee_de_lair
+		icon = GFX_goal_FRA_airforce
+		cost = 5.00
+		x = 43
+		y = 0
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_armee_de_lair"
+			add_war_support = 0.05
+			air_experience = 50
+		}
+	}
+	focus = {
+		id = FRA_navy_focus
+		icon = GFX_goal_FRA_navy
+		cost = 5.00
+		x = 42
+		y = 4
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 10
+				OR = {
+					has_war_with = CAN
+					has_war_with = NFA
+					has_war_with = USA
+					has_war_with = TEX
+				}
+				NOT = {
+					country_exists = GER
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_navy_focus"
+			add_war_support = 0.05
+			navy_experience = 50
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 30
+				producer = FRA
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_naval
+				value = 0.5
+			}
+		}
+	}
+	focus = {
+		id = FRA_arsenaux_back_on
+		icon = GFX_goal_generic_shipyard
+		cost = 6.00
+		x = 2
+		y = 0
+		relative_position_id = FRA_navy_focus
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				OR = {
+					has_war_with = CAN
+					has_war_with = NFA
+					has_war_with = USA
+					has_war_with = TEX
+				}
+				NOT = {
+					country_exists = GER
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_arsenaux_back_on"
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+					is_core_of = ROOT
+					free_building_slots = { building = dockyard size > 1 include_locked = yes }
+					is_metropolis_state = no
+					free_building_slots = {
+						building = dockyard
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			if = {
+				limit = {
+					controls_province = 911 #Toulon
+					21 = { #Provence
+						is_owned_and_controlled_by = ROOT
+						can_construct_building = naval_facility
+					}
+				}
+				21 = { #Provence
+					add_building_construction = {
+						type = naval_facility
+						level = 1
+						province = 911 #Toulon
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					prioritize = { 21 983 }
+					limit = {
+						is_core_of = ROOT
+						can_construct_building = naval_facility
+					}
+					construct_building_in_random_province = { naval_facility = 1 }
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			if = {
+				limit = {
+					983 = { is_owned_and_controlled_by = ROOT }
+					controls_province = 3552
+				}
+				983 = {
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						province = 3552
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					21 = { is_owned_and_controlled_by = ROOT }
+					controls_province = 911
+				}
+				21 = {
+					add_building_construction = {
+						type = naval_base
+						level = 3
+						province = 911
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = FRA_military_buildup
+		icon = GFX_goal_FRA_Liberte_Armes
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_road_to_war
+		}
+		x = 0
+		y = 1
+		relative_position_id = FRA_road_to_war
+		offset = {
+			x = -1
+			y = 0
+			trigger = {
+				NOT = {
+					has_dlc = "La Resistance"
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 70
+			modifier = {
+				factor = 100
+				date > 1937.1.1
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_military_buildup"
+			add_tech_bonus = {
+				name = FRA_military_buildup
+				bonus = 1
+				uses = 1
+				category = construction_tech
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_Blanqui_Research_Institute
+		icon = GFX_goal_FRA_blanquist_leadership
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_socialist_education
+		}
+		x = 0
+		y = 2
+		relative_position_id = FRA_socialist_education
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_Blanqui_Research_Institute"
+			add_research_slot = 1
+		}
+	}
+	focus = {
+		id = FRA_damocles
+		icon = GFX_goal_FRA_Damocles_Project
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_Blanqui_Research_Institute
+		}
+		x = 0
+		y = 3
+		relative_position_id = FRA_socialist_education
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			ENG = {
+				exists = yes
+				has_socialist_government = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_damocles"
+			custom_effect_tooltip = FRA_damocles_tooltip
+			ENG = {
+				country_event = comfrance.25
+			}
+		}
+	}
+	focus = {
+		id = FRA_protect_coastlines
+		icon = GFX_goal_generic_coastal_navy2
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_old_doctrine
+		}
+		x = 4
+		y = 2
+		relative_position_id = FRA_navy_focus
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 5
+				OR = {
+					has_war_with = CAN
+					has_war_with = NFA
+					has_war_with = USA
+					has_war_with = TEX
+				}
+				NOT = {
+					country_exists = GER
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_protect_coastlines"
+			21 = {
+				add_building_construction = {
+					type = coastal_bunker
+					province = 911
+					level = 2
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					province = 11834
+					level = 2
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					province = 11849
+					level = 2
+				}
+			}
+			22 = {
+				add_building_construction = {
+					type = coastal_bunker
+					province = 9898
+					level = 3
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					province = 6960
+					level = 2
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					province = 11877
+					level = 2
+				}
+			}
+			15 = {
+				add_building_construction = {
+					type = coastal_bunker
+					province = 485
+					level = 2
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					province = 9434
+					level = 2
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					province = 6449
+					level = 2
+				}
+			}
+			add_tech_bonus = {
+				name = FRA_protect_coastlines
+				bonus = 1
+				uses = 1
+				category = radar_tech
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.25
+			}
+		}
+	}
+	focus = {
+		id = FRA_military_buildup_two
+		icon = GFX_goal_FRA_classical_heroic_socialism
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_military_buildup
+		}
+		x = -3
+		y = 2
+		relative_position_id = FRA_road_to_war
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 10
+				OR = {
+					date > 1937.6.1
+					has_war = yes
+				}
+			}
+			modifier = {
+				factor = 10
+				OR = {
+					date > 1938.6.1
+					has_war = yes
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_military_buildup_two"
+			add_stability = 0.05
+			add_ideas = FRA_military_buildup_two_idea
+		}
+	}
+	focus = {
+		id = FRA_Demand_Alsace_Lorraine
+		icon = GFX_goal_FRA_demand_Alsace
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_military_buildup_two
+		}
+		x = 18
+		y = 3
+		ai_will_do = {
+			factor = 1000
+			modifier = {
+				factor = 0.01
+				OR = {
+					has_war_with = AUS
+					has_war_with = NFA
+					has_war_with = CAN
+				}
+			}
+		}
+		available = {
+			is_subject = no
+			GER = {
+				exists = yes
+				is_subject = no
+				controls_state = 28
+				controls_state = 779
+			}
+			NOT = {
+				is_in_faction_with = GER
+				has_war_with = GER
+			}
+			date > 1939.6.14
+		}
+		bypass = {
+			OR = {
+				AND = {
+					controls_state = 28
+					controls_state = 779
+				}
+				has_war_with = GER
+				GER = {
+					exists = no
+				}
+			}
+		}
+		will_lead_to_war_with = GER
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_Demand_Alsace_Lorraine"
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 28
+						controls_state = 779
+						has_war_with = GER
+					}
+					country_exists = GER
+				}
+				GER = {
+					country_event = {
+						id = prewar.55
+						days = 1
+					}
+				}
+			}
+		}
+	}focus = {
+		id = FRA_Our_time_has_come
+		icon = GFX_goal_FRA_germanophobia
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_socialist_education
+		}
+		x = -1
+		y = 1
+		relative_position_id = FRA_socialist_education
+		ai_will_do = {
+			factor = 200
+		}
+		bypass = {
+			OR = {
+				has_idea = French_Revanchism_idea
+				has_idea = French_Revanchism_idea2
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_Our_time_has_come"
+			add_ideas = French_Revanchism_idea
+		}
+	}
+	focus = {
+		id = FRA_department_revolutionary_ideals
+		icon = GFX_goal_FRA_voice_of_humanity
+		cost = 2.00
+		prerequisite = {
+			focus = FRA_socialist_education
+		}
+		x = 1
+		y = 1
+		relative_position_id = FRA_socialist_education
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_department_revolutionary_ideals"
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = FRA_renseignements_generaux
+		icon = GFX_goal_NFA_internalenemy
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_road_to_war
+		}
+		x = -2
+		y = 1
+		relative_position_id = FRA_road_to_war
+		allow_branch = {
+			has_dlc = "La Resistance"
+		}
+		ai_will_do = {
+			factor = 70
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_renseignements_generaux"
+			if = {
+				limit = { has_dlc = "La Resistance" }
+				if = {
+					limit = { has_intelligence_agency = yes }
+					if = {
+						limit = {
+							NOT = { has_done_agency_upgrade = upgrade_commando_training }
+						}
+						upgrade_intelligence_agency = upgrade_commando_training
+					}
+					if = {
+						limit = {
+							NOT = { has_done_agency_upgrade = upgrade_crypto_strength }
+						}
+						upgrade_intelligence_agency = upgrade_crypto_strength
+					}
+					if = {
+						limit = {
+							NOT = { has_done_agency_upgrade = upgrade_decryption_boost }
+						}
+						upgrade_intelligence_agency = upgrade_decryption_boost
+					}
+				}
+				else_if = {
+					limit = { has_intelligence_agency = no }
+					create_intelligence_agency = yes
+				}
+			}
+			if = {
+				limit = { NOT = { has_dlc = "La Resistance" } }
+				army_experience = 50
+				navy_experience = 25
+				air_experience = 25
+			}
+		}
+	}
+	focus = {
+		id = FRA_Demand_Romandy
+		icon = GFX_goal_NFA_Romandie_Francaise
+		cost = 5.00
+		prerequisite = {
+			focus = FRA_road_to_war
+		}
+		x = 2
+		y = 1
+		relative_position_id = FRA_road_to_war
+		available = {
+			is_subject = no
+			has_global_flag = can_demand_romandy
+		}
+		bypass = {
+			OR = {
+				owns_state = 760
+				NOT = {
+					can_declare_war_on = SWI
+				}
+			}
+		}
+		will_lead_to_war_with = GER
+		will_lead_to_war_with = SWI
+		will_lead_to_war_with = AUS
+		offset = {
+			x = -1
+			y = 0
+			trigger = {
+				NOT = {
+					has_dlc = "La Resistance"
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_Demand_Romandy"
+			if = {
+				limit = {
+					country_exists = SWI
+				}
+				country_event = prewar.7
+			}
+			custom_effect_tooltip = SWI_romandie_confrontation
+		}
+		cancel_if_invalid = yes
+	}
+	focus = {
+		id = FRA_German_borders
+		icon = GFX_GRU_border
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_military_buildup
+		}
+		x = -1
+		y = 2
+		relative_position_id = FRA_road_to_war
+		ai_will_do = {
+			factor = 3
+		}
+		available = {
+			785 = {
+				is_controlled_by = FRA
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_German_borders"
+			27 = {
+				add_building_construction = {
+					type = bunker
+					province = 698
+					level = 2
+				}
+			}
+			785 = {
+				add_building_construction = {
+					type = bunker
+					province = 11642
+					level = 3
+				}
+				add_building_construction = {
+					type = bunker
+					province = 5291
+					level = 3
+				}
+				add_building_construction = {
+					type = bunker
+					province = 3560
+					level = 2
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_extend_line
+		icon = GFX_goal_POL_Establish_Border_Forts
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_German_borders
+		}
+		x = -1
+		y = 4
+		relative_position_id = FRA_road_to_war
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			980 = {
+				is_controlled_by = FRA
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_extend_line"
+			785 = {
+				add_building_construction = {
+					type = bunker
+					province = 9472
+					level = 2
+				}
+			}
+			980 = {
+				add_building_construction = {
+					type = bunker
+					province = 11606
+					level = 2
+				}
+				add_building_construction = {
+					type = bunker
+					province = 11483
+					level = 2
+				}
+			}
+			17 = {
+				add_building_construction = {
+					type = bunker
+					province = 3536
+					level = 2
+				}
+				add_building_construction = {
+					type = bunker
+					province = 11548
+					level = 2
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_military_buildup_three
+		icon = GFX_goal_FRA_Unite_Arms_Production_Cooperatives
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_military_buildup_two
+		}
+		prerequisite = {
+			focus = FRA_Blanqui_Research_Institute
+		}
+		x = 2
+		y = 3
+		relative_position_id = FRA_socialist_education
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_military_buildup_three"
+			swap_ideas = {
+				remove_idea = FRA_home_of_the_international_revolution
+				add_idea = FRA_home_of_the_international_revolution_2
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_military_science
+		icon = GFX_goal_FRA_Institute_Revolutionary_Advancements
+		cost = 5.00
+		prerequisite = {
+			focus = FRA_military_buildup_three
+		}
+		x = -5
+		y = 1
+		relative_position_id = FRA_military_buildup_three
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_military_science"
+			add_tech_bonus = {
+				name = FRA_military_science
+				bonus = 1
+				uses = 2
+				category = artillery
+				category = infantry_weapons
+				category = cat_mechanized_equipment
+				category = naval_equipment
+				category = air_equipment
+			}
+			add_doctrine_cost_reduction = {
+				name = FRA_military_science
+				cost_reduction = 1
+				uses = 2
+				category = air_doctrine
+				category = naval_doctrine
+			}
+			
+		}
+	}
+	focus = {
+		id = FRA_secret_weaponry
+		icon = GFX_goal_NFE_foudre_de_guerre
+		cost = 5.00
+		prerequisite = {
+			focus = FRA_military_buildup_three
+		}
+		x = -3
+		y = 1
+		relative_position_id = FRA_military_buildup_three
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_secret_weaponry"
+			add_tech_bonus = {
+				name = FRA_secret_weaponry
+				bonus = 1
+				uses = 2
+				category = electronics
+			}
+		}
+	}
+	focus = {
+		id = FRA_nuclear_weapons
+		icon = GFX_goal_FRA_Curie_Project
+		cost = 5.00
+		prerequisite = {
+			focus = FRA_military_buildup_three
+		}
+		x = -1
+		y = 1
+		relative_position_id = FRA_military_buildup_three
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 10
+				has_country_flag = damocles_refused
+				date > 1940.4.3
+			}
+		}
+		available = {
+			has_country_flag = damocles_refused
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_nuclear_weapons"
+			if = {
+				limit = {
+					NOT = { has_tech = atomic_research }
+					NOT = { is_researching_technology = atomic_research }
+				}
+				add_tech_bonus = {
+					name = FRA_nuclear_weapons
+					bonus = 0.5
+					uses = 1
+					technology = atomic_research
+				}
+			}
+			else = {
+				add_breakthrough_progress = {
+					specialization = specialization_nuclear
+					value = 0.5
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_War_with_germany
+		icon = GFX_NATFRA_rightfullborders
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_Demand_Alsace_Lorraine
+		}
+		x = 0
+		y = 1
+		relative_position_id = FRA_Demand_Alsace_Lorraine
+		available = {
+			GER = {
+				exists = yes
+				NOT = {
+					is_subject_of = FRA
+				}
+			}
+			date > 1939.10.5
+			is_subject = no
+			NOT = {
+				is_in_faction_with = GER
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 10
+				date > 1938.1.1
+				NOT = {
+					controls_state = 779
+					controls_state = 28
+				}
+			}
+			modifier = {
+				factor = 100
+				date > 1939.11.23
+				NOT = {
+					controls_state = 779
+					controls_state = 28
+				}
+			}
+			modifier = {
+				factor = 1000
+				date > 1940.11.6
+				AND = {
+					controls_state = 779
+					controls_state = 28
+				}
+			}
+		}
+		mutually_exclusive = {
+			focus = FRA_peace_with_germany
+		}
+		will_lead_to_war_with = GER
+		bypass = {
+			OR = {
+				GER = {
+					exists = no
+				}
+				has_war_with = GER
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_War_with_germany"
+			create_wargoal = {
+				type = annex_everything
+				target = GER
+			}
+		}
+	}
+	focus = {
+		id = FRA_peace_with_germany
+		icon = GFX_goal_AUS_German_Nation_Of_Practical_Traditions
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_Demand_Alsace_Lorraine
+		}
+		mutually_exclusive = {
+			focus = FRA_War_with_germany
+		}
+		x = 2
+		y = 1
+		relative_position_id = FRA_Demand_Alsace_Lorraine
+		available = {
+			has_country_flag = GER_FOLD
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				NOT = {
+					has_government = totalist
+					is_in_faction_with = RUS
+				}
+				GER = {
+					has_government = social_democrat
+					has_completed_focus = GER_embrace_faud
+				}
+
+			}
+		}
+		
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_War_with_germany"
+			add_war_support = -0.25
+			remove_ideas = THINT_exact_vengeance
+			diplomatic_relation = { 
+			country = GER 
+			relation = non_aggression_pact 
+				}
+				GER = {
+					diplomatic_relation = { 
+			country = FRA 
+			relation = non_aggression_pact 
+				}
+				}
+				
+
+		}
+	}
+	focus = {
+		id = FRA_War_with_Netherlands
+		icon = GFX_goal_HOL_overthrow_the_system
+		cost = 2.00
+		prerequisite = {
+			focus = FRA_War_with_germany
+		}
+		x = -2
+		y = 2
+		relative_position_id = FRA_Demand_Alsace_Lorraine
+		available = {
+			GER = {
+				exists = yes
+				NOT = {
+					is_subject_of = FRA
+				}
+			}
+			is_subject = no
+			has_war_with = GER
+			NOT = {
+				is_in_faction_with = HOL
+				HOL = {
+					is_subject_of = FRA
+				}
+			}
+			HOL = {
+				exists = yes
+				NOT = { has_socialist_government = yes }
+			}
+			OR = {
+				NOT = {
+					has_war_with = BEL
+				}
+				34 = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+			}
+		}
+		bypass = {
+			OR = {
+				AND = {
+					has_war_with = HOL
+					has_war_with = BEL
+				}
+				HOL = {
+					is_subject_of = FRA
+					has_socialist_government = yes
+				}
+				is_in_faction_with = HOL
+				7 = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+				GER = {
+					exists = no
+				}
+			}
+		}
+		will_lead_to_war_with = HOL
+		will_lead_to_war_with = BEL
+		will_lead_to_war_with = FLN
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				ROOT_is_threatened = yes
+			}
+			modifier = {
+				factor = 0
+				can_declare_war_on = 6.owner
+				var:6.owner = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				can_declare_war_on = 34.owner
+				var:34.owner = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				can_declare_war_on = HOL
+				HOL = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				has_war_with = GER
+				OR = {
+					is_ally_with = 42.controller #Palatinate
+					is_ally_with = 780.controller #Baden
+					is_ally_with = 781.controller #Western Rhineland
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_War_with_Netherlands"
+			create_wargoal = {
+				type = annex_everything
+				target = HOL
+			}
+			if = {
+				limit = {
+					FLN = {
+						is_subject_of = HOL
+						exists = yes
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = FLN
+				}
+			}
+			if = {
+				limit = {
+					BEL = {
+						is_subject = no
+						is_in_faction = no
+						exists = yes
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = BEL
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_War_with_austria
+		icon = GFX_goal_AUS_crimson_danube
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_War_with_germany
+		}
+		x = 0
+		y = 2
+		relative_position_id = FRA_Demand_Alsace_Lorraine
+		available = {
+			is_subject = no
+			NOT = {
+				has_war_with = GER
+			}
+			NOT = {
+				is_in_faction_with = AUS
+				AUS = {
+					is_subject_of = FRA
+				}
+			}
+			AUS = {
+				exists = yes
+				NOT = { has_socialist_government = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = FRA_War_with_austria_tooltip
+				OR = {
+					52 = {
+						is_controlled_by_ROOT_or_ally = yes
+					}
+					786 = {
+						is_controlled_by_ROOT_or_ally = yes
+					}
+				}
+			}
+		}
+		bypass = {
+			OR = {
+				has_war_with = AUS
+				AUS = {
+					is_subject_of = FRA
+				}
+				is_in_faction_with = AUS
+			}
+			4 = {
+				is_controlled_by_ROOT_or_ally = yes
+			}
+		}
+		will_lead_to_war_with = AUS
+		will_lead_to_war_with = HUN
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				ROOT_is_threatened = yes
+			}
+			modifier = {
+				factor = 0
+				can_declare_war_on = AUS
+				AUS = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				can_declare_war_on = HUN
+				HUN = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				can_declare_war_on = CZE
+				CZE = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				can_declare_war_on = CRO
+				CRO = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_War_with_austria"
+			create_wargoal = {
+				type = annex_everything
+				target = AUS
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = HUN
+			}
+			if = {
+				limit = {
+					GAL = {
+						is_subject_of = AUS
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = GAL
+				}
+			}
+			if = {
+				limit = {
+					TRS = {
+						is_subject_of = AUS
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = TRS
+				}
+			}
+			if = {
+				limit = {
+					SVK = {
+						is_subject_of = AUS
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = SVK
+				}
+			}
+			if = {
+				limit = {
+					CRO = {
+						is_subject_of = AUS
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = CRO
+				}
+			}
+			if = {
+				limit = {
+					CZE = {
+						is_subject_of = AUS
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = CZE
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_war_with_spain
+		icon = GFX_goal_CSA_iberian_revolution
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_War_with_germany
+		}
+		x = 2
+		y = 2
+		relative_position_id = FRA_Demand_Alsace_Lorraine
+		available = {
+			is_subject = no
+			NOT = {
+				has_war_with = GER
+				hidden_trigger = {
+					CNT = { has_cosmetic_tag = CNT_REV_CATALONIA }
+					CAR = { has_cosmetic_tag = CAR_REV_BASQUE }
+				}
+			}
+			OR = {
+				SPR = {
+					AND = {
+						exists = yes
+						NOT = {
+							is_subject_of = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+				POR = {
+					AND = {
+						exists = yes
+						NOT = {
+							is_subject_of = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+				CAR = {
+					AND = {
+						exists = yes
+						NOT = {
+							is_subject_of = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+			}
+			controls_state = 31
+		}
+		bypass = {
+			AND = {
+				OR = {
+					has_war_with = SPR
+					SPR = {
+						is_subject_of = FRA
+					}
+					is_in_faction_with = SPR
+					AND = {
+						country_exists = CNT
+						CNT = {
+							NOT = {
+								has_war_with = CAR
+								has_war_with = SPR
+							}
+						}
+					}
+					AND = {
+						41 = {
+							is_controlled_by_ROOT_or_ally = yes
+						}
+						165 = {
+							is_controlled_by_ROOT_or_ally = yes
+						}
+					}
+				}
+				OR = {
+					has_war_with = POR
+					POR = {
+						is_subject_of = FRA
+					}
+					is_in_faction_with = POR
+					AND = {
+						112 = {
+							is_controlled_by_ROOT_or_ally = yes
+						}
+					}
+				}
+			}
+		}
+		will_lead_to_war_with = SPR
+		will_lead_to_war_with = CAR
+		will_lead_to_war_with = POR
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				ROOT_is_threatened = yes
+			}
+			modifier = {
+				factor = 0
+				can_declare_war_on = SPR
+				SPR = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				can_declare_war_on = CAR
+				CAR = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				POR = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_war_with_spain"
+			if = {
+				limit = {
+					country_exists = SPR
+				}
+				create_wargoal = {
+					target = SPR
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = CAR
+				}
+				create_wargoal = {
+					target = CAR
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = POR
+					NOT = {
+						POR = {
+							is_in_faction_with = FRA
+						}
+						POR = {
+							has_socialist_government = yes
+						}
+					}
+				}
+				create_wargoal = {
+					target = POR
+					type = annex_everything
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_War_with_Britain
+		icon = GFX_goal_ENG_new_britain
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_War_with_germany
+		}
+		x = 4
+		y = 2
+		relative_position_id = FRA_Demand_Alsace_Lorraine
+		available = {
+			is_subject = no
+			NOT = {
+				has_war_with = GER
+			}
+			OR = {
+				ENG = {
+					AND = {
+						exists = yes
+						NOT = {
+							is_subject_of = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+				SCT = {
+					AND = {
+						exists = yes
+						NOT = {
+							is_subject_of = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+				WAL = {
+					AND = {
+						exists = yes
+						NOT = {
+							is_subject_of = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+			}
+		}
+		bypass = {
+			AND = {
+				OR = {
+					has_war_with = ENG
+					ENG = {
+						is_subject_of = FRA
+					}
+					is_in_faction_with = ENG
+					AND = {
+						126 = {
+							is_controlled_by_ROOT_or_ally = yes
+						}
+					}
+				}
+				OR = {
+					has_war_with = SCT
+					SCT = {
+						is_subject_of = FRA
+					}
+					is_in_faction_with = SCT
+					AND = {
+						121 = {
+							is_controlled_by_ROOT_or_ally = yes
+						}
+					}
+				}
+				OR = {
+					has_war_with = WAL
+					WAL = {
+						is_subject_of = FRA
+					}
+					is_in_faction_with = WAL
+					AND = {
+						122 = {
+							is_controlled_by_ROOT_or_ally = yes
+						}
+					}
+				}
+			}
+		}
+		will_lead_to_war_with = ENG
+		will_lead_to_war_with = SCT
+		will_lead_to_war_with = WAL
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				ROOT_is_threatened = yes
+			}
+			modifier = {
+				factor = 0
+				can_declare_war_on = ENG
+				ENG = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				can_declare_war_on = SCT
+				SCT = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+			modifier = {
+				factor = 0
+				can_declare_war_on = WAL
+				WAL = {
+					has_socialist_government = no
+					default_attack_AI_trigger_FROM = yes
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_war_with_spain"
+			if = {
+				limit = {
+					country_exists = ENG
+					NOT = {
+						ENG = {
+							is_in_faction_with = FRA
+						}
+						ENG = {
+							has_socialist_government = yes
+						}
+					}
+				}
+				create_wargoal = {
+					target = ENG
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = SCT
+					NOT = {
+						SCT = {
+							is_in_faction_with = FRA
+						}
+						SCT = {
+							has_socialist_government = yes
+						}
+					}
+				}
+				create_wargoal = {
+					target = SCT
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					country_exists = WAL
+					NOT = {
+						WAL = {
+							is_in_faction_with = FRA
+						}
+						WAL = {
+							has_socialist_government = yes
+						}
+					}
+				}
+				create_wargoal = {
+					target = WAL
+					type = annex_everything
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_World_revolution
+		icon = GFX_goal_FRA_international_insurrection
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_War_with_Netherlands
+		}
+		prerequisite = {
+			focus = FRA_War_with_austria
+		}
+		prerequisite = {
+			focus = FRA_war_with_spain
+		}
+		mutually_exclusive = {
+			focus = FRA_peaceful_revolution
+			focus = FRA_european_revolution
+		}
+		x = -1
+		y = 3
+		relative_position_id = FRA_Demand_Alsace_Lorraine
+		available = {
+			OR = {
+				has_government = totalist
+				has_government = syndicalist
+				has_government = radical_socialist
+			}
+			custom_trigger_tooltip = {
+				tooltip = FRA_revolution_paths_tooltip
+				4 = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+				43 = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+				2 = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+				41 = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				OR = {
+					has_war_with = RUS
+					has_war_with = ITA
+					has_war_with = SPR
+					has_war_with = CAR
+					has_war_with = AUS
+					surrender_progress > 0.3
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_World_revolution"
+			add_ideas = Revolutionary_spirit
+		}
+	}
+	focus = {
+		id = FRA_european_revolution
+		icon = GFX_goal_FIU_west_revolution
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_War_with_Netherlands
+		}
+		prerequisite = {
+			focus = FRA_War_with_austria
+		}
+		prerequisite = {
+			focus = FRA_war_with_spain
+		}
+		mutually_exclusive = {
+			focus = FRA_World_revolution
+			focus = FRA_peaceful_revolution
+		}
+		x = 1
+		y = 3
+		relative_position_id = FRA_Demand_Alsace_Lorraine
+		available = {
+			OR = {
+				has_government = totalist
+				has_government = syndicalist
+				has_government = social_democrat
+			}
+			custom_trigger_tooltip = {
+				tooltip = FRA_revolution_paths_tooltip
+				4 = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+				43 = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+				2 = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+				41 = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+			}
+		}
+		will_lead_to_war_with = BUL
+		will_lead_to_war_with = SER
+		will_lead_to_war_with = ROM
+		will_lead_to_war_with = MNT
+		will_lead_to_war_with = GRE
+		will_lead_to_war_with = ALB
+		will_lead_to_war_with = POL
+		will_lead_to_war_with = WHR
+		will_lead_to_war_with = UKR
+		will_lead_to_war_with = LIT
+		will_lead_to_war_with = BAT
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				OR = {
+					has_war_with = RUS
+					has_war_with = ITA
+					has_war_with = SPR
+					has_war_with = CAR
+					has_war_with = AUS
+					surrender_progress > 0.3
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_european_revolution"
+			custom_effect_tooltip = FRA_european_revolution_tt
+		}
+	}
+	focus = {
+		id = FRA_peaceful_revolution
+		icon = GFX_goal_FRA_liberatory_learning
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_War_with_germany
+		}
+		mutually_exclusive = {
+			focus = FRA_World_revolution
+			focus = FRA_european_revolution
+		}
+		x = -3
+		y = 3
+		relative_position_id = FRA_Demand_Alsace_Lorraine
+		available = {
+			OR = {
+				has_government = syndicalist
+				has_government = social_democrat
+			}
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				ROOT_is_threatened = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_peaceful_revolution"
+			add_ideas = FRA_peaceful_revolution_idea
+		}
+	}
+	focus = {
+		id = FRA_equipment_modern
+		icon = GFX_goal_FRA_sword_of_revolution
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_military_buildup
+		}
+		x = 1
+		y = 2
+		relative_position_id = FRA_road_to_war
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_equipment_modern"
+			add_tech_bonus = {
+				name = FRA_equipment_modern
+				bonus = 1
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+	focus = {
+		id = FRA_special_forces
+		icon = GFX_goal_GEO_Caucasian_Strength
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_German_borders
+			focus = FRA_equipment_modern
+		}
+		x = 0
+		y = 3
+		relative_position_id = FRA_road_to_war
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_special_forces"
+			add_tech_bonus = {
+				name = FRA_special_forces
+				bonus = 1
+				uses = 1
+				technology = tech_mountaineers
+				technology = tech_mountaineers2
+				technology = tech_mountaineers3
+			}
+		}
+	}
+	focus = {
+		id = FRA_tank_division
+		icon = GFX_goal_CSA_tanks_of_the_revolution
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_equipment_modern
+		}
+		x = 2
+		y = 3
+		relative_position_id = FRA_road_to_war
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_tank_division"
+			if = {
+				limit = {
+					NOT = { has_template = "Brigade de Chars de Combat" }
+				}
+				division_template = {
+					name = "Brigade de Chars de Combat"
+					division_names_group = FRA_ARM_01
+					regiments = {
+						light_armor = { x = 0 y = 0 }
+						light_armor = { x = 0 y = 1 }
+						light_armor = { x = 0 y = 2 }
+						light_armor = { x = 1 y = 0 }
+						light_armor = { x = 1 y = 1 }
+						light_armor = { x = 1 y = 2 }
+						motorized = { x = 2 y = 0 }
+						motorized = { x = 2 y = 1 }
+						motorized = { x = 2 y = 2 }
+						motorized = { x = 2 y = 3 }
+					}
+					support = {
+						recon = { x = 0 y = 0 }
+						engineer = { x = 0 y = 1 }
+						artillery = { x = 0 y = 2 }
+					}
+					priority = 2
+				}
+			}
+			custom_effect_tooltip = FRA_tank_division_tooltip
+			hidden_effect = {
+				16 = {
+					create_unit = {
+						division = "division_template = \"Brigade de Chars de Combat\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "division_template = \"Brigade de Chars de Combat\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "division_template = \"Brigade de Chars de Combat\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+				}
+			}
+			add_tech_bonus = {
+				name = FRA_tank_division
+				bonus = 0.5
+				uses = 1
+				category = armor
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+	focus = {
+		id = FRA_mission_bhartiya
+		icon = GFX_goal_SKM_Bhartiya
+		cost = 4.00
+		prerequisite = {
+			focus = FRA_Host_the_Internationale
+		}
+		x = -2
+		y = 1
+		relative_position_id = FRA_Host_the_Internationale
+		available = {
+			country_exists = BHC
+			BHC = {
+				has_socialist_government = yes
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_mission_bhartiya"
+			BHC = {
+				country_event = comfrance.62
+			}
+			unlock_decision_tooltip = BHC_intervene_in_india
+		}
+	}
+	focus = {
+		id = FRA_arab_committee
+		icon = GFX_BBR_radical_anti_imperialism
+		cost = 4.00
+		prerequisite = {
+			focus = FRA_Host_the_Internationale
+		}
+		x = -1
+		y = 2
+		relative_position_id = FRA_Host_the_Internationale
+		ai_will_do = {
+			factor = 1000
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_arab_committee"
+			custom_effect_tooltip = FRA_arab_committee_tooltip
+			country_event = comfrance.63
+		}
+	}
+	focus = {
+		id = FRA_working_women
+		icon = GFX_goal_FRA_le_nouvel_age
+		cost = 4.00
+		prerequisite = {
+			focus = FRA_Host_the_Internationale
+		}
+		x = 1
+		y = 2
+		relative_position_id = FRA_Host_the_Internationale
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_working_women"
+			add_ideas = FRA_working_women_idea
+		}
+	}
+	focus = {
+		id = FRA_avantgarde
+		icon = GFX_goal_art_avantgarde
+		cost = 4.00
+		prerequisite = {
+			focus = FRA_Host_the_Internationale
+		}
+		x = 2
+		y = 1
+		relative_position_id = FRA_Host_the_Internationale
+		available = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_avantgarde"
+			add_ideas = FRA_avantgarde_idea
+			if = {
+				limit = {
+					ENG = {
+						has_socialist_government = yes
+						is_in_faction_with = FRA
+					}
+				}
+				ENG = {
+				country_event = comfrance.165
+			}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						date > 1938.08.21
+					}
+					hidden_effect = {
+						country_event = {
+							id = comfrance.164
+							days = 15
+							random = 360
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_amateur_pilots
+		icon = GFX_goal_KSV_rule_from_the_air
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_armee_de_lair
+		}
+		x = -2
+		y = 1
+		relative_position_id = FRA_armee_de_lair
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_amateur_pilots"
+			air_experience = 25
+			add_ideas = FRA_amateur_pilots_idea
+			set_rule = {
+				can_generate_female_aces = yes
+			}
+		}
+	}
+	focus = {
+		id = FRA_ecole_air
+		icon = GFX_MON_light_fighter
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_amateur_pilots
+		}
+		x = -2
+		y = 2
+		relative_position_id = FRA_armee_de_lair
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_ecole_air"
+			add_ideas = FRA_ecole_air_idea
+			custom_effect_tooltip = tooltip_white_line
+			random_owned_controlled_state = {
+				prioritize = { 26 30 }
+				limit = {
+					is_core_of = ROOT
+					can_construct_building = air_facility
+				}
+				construct_building_in_random_province = { air_facility = 1 }
+			}
+		}
+	}
+	focus = {
+		id = FRA_air_bases
+		icon = GFX_goal_CZE_air_industry
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_armee_de_lair
+		}
+		x = 0
+		y = 1
+		relative_position_id = FRA_armee_de_lair
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_air_bases"
+			random_owned_controlled_state = {
+				limit = {
+					state_population > 1500000
+					air_base < 9
+				}
+				add_building_construction = {
+					type = air_base
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					state_population > 1500000
+					air_base < 9
+				}
+				add_building_construction = {
+					type = air_base
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					air_base > 6
+				}
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_st_exp_doctrine
+		icon = GFX_goal_air_red
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_armee_de_lair
+		}
+		x = 2
+		y = 1
+		relative_position_id = FRA_armee_de_lair
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_st_exp_doctrine"
+			add_doctrine_cost_reduction = {
+				name = air_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+		}
+	}
+	focus = {
+		id = FRA_fighters
+		icon = GFX_HUN_fighters
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_st_exp_doctrine
+		}
+		mutually_exclusive = {
+			focus = FRA_bombers
+		}
+		x = 1
+		y = 2
+		relative_position_id = FRA_armee_de_lair
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_fighters"
+			add_tech_bonus = {
+				name = FRA_fighters
+				bonus = 1
+				uses = 2
+				category = light_fighter
+				category = cat_heavy_fighter
+			}
+			add_equipment_to_stockpile = {
+				type = small_plane_airframe
+				amount = 150
+				producer = FRA
+			}
+		}
+	}
+	focus = {
+		id = FRA_bombers
+		icon = GFX_MON_bomber_focus
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_st_exp_doctrine
+		}
+		mutually_exclusive = {
+			focus = FRA_fighters
+		}
+		x = 3
+		y = 2
+		relative_position_id = FRA_armee_de_lair
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_bombers"
+			add_tech_bonus = {
+				name = FRA_bombers
+				bonus = 1
+				uses = 2
+				category = tactical_bomber
+				category = cas_bomber
+			}
+			add_equipment_to_stockpile = {
+				type = medium_plane_airframe
+				amount = 150
+				producer = FRA
+			}
+		}
+	}
+	focus = {
+		id = FRA_strat_bombers
+		icon = GFX_goal_VIN_napalm_bomb
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_bombers
+		}
+		x = 3
+		y = 3
+		relative_position_id = FRA_armee_de_lair
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_strat_bombers"
+			add_tech_bonus = {
+				name = FRA_strat_bombers
+				bonus = 1
+				uses = 1
+				category = cat_strategic_bomber
+			}
+		}
+	}
+	focus = {
+		id = FRA_paratroopers
+		icon = GFX_goal_generic_paratroopers
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_fighters
+		}
+		x = 1
+		y = 3
+		relative_position_id = FRA_armee_de_lair
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_paratroopers"
+			add_tech_bonus = {
+				name = FRA_paratroopers
+				bonus = 1
+				uses = 1
+				category = para_tech
+			}
+		}
+	}
+	focus = {
+		id = FRA_rocket_development
+		icon = GFX_goal_generic_rocket_weapon
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_fighters
+			focus = FRA_bombers
+		}
+		prerequisite = {
+			focus = FRA_ecole_air
+		}
+		x = -1
+		y = 3
+		relative_position_id = FRA_armee_de_lair
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_rocket_development"
+			add_tech_bonus = {
+				name = FRA_rocket_development
+				bonus = 1
+				uses = 1
+				category = rocketry
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.5
+			}
+		}
+	}
+	focus = {
+		id = FRA_old_doctrine
+		icon = GFX_goal_VIN_expand_ba_son_shipyard
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_navy_focus
+		}
+		prerequisite = {
+			focus = FRA_arsenaux_back_on
+		}
+		mutually_exclusive = {
+			focus = FRA_new_doctrine
+		}
+		x = -1
+		y = 1
+		relative_position_id = FRA_navy_focus
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				OR = {
+					has_war_with = CAN
+					has_war_with = NFA
+					has_war_with = USA
+					has_war_with = TEX
+				}
+				NOT = {
+					country_exists = GER
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_old_doctrine"
+			add_doctrine_cost_reduction = {
+				name = FRA_old_doctrine
+				cost_reduction = 1
+				uses = 2
+				category = naval_doctrine
+			}
+		}
+	}
+	focus = {
+		id = FRA_muselier_plan
+		icon = GFX_goal_FRA_communal_statistical_commission
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_old_doctrine
+		}
+		x = 0
+		y = 2
+		relative_position_id = FRA_navy_focus
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				OR = {
+					has_war_with = CAN
+					has_war_with = NFA
+					has_war_with = USA
+					has_war_with = TEX
+				}
+				NOT = {
+					country_exists = GER
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_muselier_plan"
+			add_tech_bonus = {
+				name = FRA_muselier_plan
+				bonus = 1
+				uses = 1
+				category = bb_tech
+				category = shbb_tech
+			}
+			add_tech_bonus = {
+				name = FRA_muselier_plan
+				bonus = 1
+				uses = 1
+				category = ca_tech
+			}
+			add_tech_bonus = {
+				name = FRA_muselier_plan
+				bonus = 1
+				uses = 1
+				category = ca_tech
+			}
+		}
+	}
+	focus = {
+		id = FRA_waves_of_syndicalism
+		icon = GFX_goal_FIU_secure_fleet
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_old_doctrine
+		}
+		mutually_exclusive = {
+			focus = FRA_home_fleet
+		}
+		x = -4
+		y = 2
+		relative_position_id = FRA_navy_focus
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				OR = {
+					has_war_with = CAN
+					has_war_with = NFA
+					has_war_with = USA
+					has_war_with = TEX
+				}
+				NOT = {
+					country_exists = GER
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_waves_of_syndicalism"
+			add_tech_bonus = {
+				name = FRA_waves_of_syndicalism
+				bonus = 1
+				uses = 1
+				category = bb_tech
+			}
+			add_tech_bonus = {
+				name = FRA_waves_of_syndicalism
+				bonus = 1
+				uses = 1
+				category = tp_tech
+			}
+			add_ideas = FRA_waves_of_syndicalism_idea
+		}
+	}
+	focus = {
+		id = FRA_colonnes_neptune
+		icon = GFX_goal_NFE_elite_marines
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_waves_of_syndicalism
+		}
+		x = -4
+		y = 3
+		relative_position_id = FRA_navy_focus
+		ai_will_do = {
+			factor = 1
+			modifier = {
+			factor = 3
+				OR = {
+					has_war_with = CAN
+					has_war_with = NFA
+					has_war_with = USA
+					has_war_with = TEX
+				}
+				NOT = {
+					country_exists = GER
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_colonnes_neptune"
+			add_tech_bonus = {
+				name = FRA_colonnes_neptune
+				bonus = 1
+				uses = 1
+				category = marine_tech
+			}
+			custom_effect_tooltip = tech_marine_bonus_effect
+			hidden_effect = {
+				set_technology = {
+					tech_marine_bonus = 1
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_home_fleet
+		icon = GFX_goal_NFA_unchallenged_fleet
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_old_doctrine
+		}
+		mutually_exclusive = {
+			focus = FRA_waves_of_syndicalism
+		}
+		x = -2
+		y = 2
+		relative_position_id = FRA_navy_focus
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				OR = {
+					has_war_with = CAN
+					has_war_with = NFA
+					has_war_with = USA
+					has_war_with = TEX
+				}
+				NOT = {
+					country_exists = GER
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_home_fleet"
+			add_tech_bonus = {
+				name = FRA_home_fleet
+				bonus = 1
+				uses = 2
+				category = dd_tech
+			}
+			add_tech_bonus = {
+				name = FRA_home_fleet
+				bonus = 1
+				uses = 1
+				category = ca_tech
+			}
+		}
+	}
+	focus = {
+		id = FRA_strike_nat_france
+		icon = GFX_goal_FRA_strike_french_reaction_jacobin
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_home_fleet
+		}
+		x = -2
+		y = 3
+		relative_position_id = FRA_navy_focus
+		available = {
+			NFA = {
+				exists = yes
+				NOT = {
+					is_subject_of = FRA
+				}
+			}
+			has_completed_focus = FRA_Demand_Alsace_Lorraine
+			is_subject = no
+			NOT = {
+				is_in_faction_with = NFA
+			}
+		}
+		bypass = {
+			OR = {
+				NFA = {
+					exists = no
+				}
+				NFA = {
+					is_subject_of = FRA
+				}
+				has_war_with = FRA
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 0
+				ROOT_is_threatened = yes
+			}
+			modifier = {
+				factor = 0
+				NFA = { default_attack_AI_trigger_FROM = yes }
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_strike_nat_france"
+			create_wargoal = {
+				type = annex_everything
+				target = NFA
+			}
+		}
+	}
+	focus = {
+		id = FRA_submarines
+		icon = GFX_goal_AUS_unrestricted_submarine_warfare
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_old_doctrine
+		}
+		x = 2
+		y = 2
+		relative_position_id = FRA_navy_focus
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				OR = {
+					has_war_with = CAN
+					has_war_with = NFA
+					has_war_with = USA
+					has_war_with = TEX
+				}
+				NOT = {
+					country_exists = GER
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_submarines"
+			add_tech_bonus = {
+				name = FRA_submarines
+				bonus = 1
+				uses = 2
+				category = ss_tech
+			}
+			add_tech_bonus = {
+				name = FRA_submarines
+				bonus = 1
+				uses = 1
+				category = dd_tech
+			}
+		}
+	}
+	focus = {
+		id = FRA_cut_off_capitalists
+		icon = GFX_goal_generic_bloody_heart
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_submarines
+			focus = FRA_protect_coastlines
+		}
+		x = 3
+		y = 3
+		relative_position_id = FRA_navy_focus
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				OR = {
+					has_war_with = CAN
+					has_war_with = NFA
+					has_war_with = USA
+					has_war_with = TEX
+				}
+				NOT = {
+					country_exists = GER
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_cut_off_capitalists"
+			add_tech_bonus = {
+				name = FRA_cut_off_capitalists
+				bonus = 1
+				uses = 1
+				category = ss_tech
+			}
+			add_doctrine_cost_reduction = {
+				name = FRA_cut_off_capitalists
+				cost_reduction = 1
+				uses = 2
+				category = naval_doctrine
+			}
+			add_ideas = FRA_cut_off_capitalists_idea
+		}
+	}
+	focus = {
+		id = FRA_naval_bombers
+		icon = GFX_goal_FIU_naval_bomber
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_navy_focus
+		}
+		prerequisite = {
+			focus = FRA_arsenaux_back_on
+		}
+		prerequisite = {
+			focus = FRA_bombers
+		}
+		x = 3
+		y = 1
+		relative_position_id = FRA_navy_focus
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				OR = {
+					has_war_with = CAN
+					has_war_with = NFA
+					has_war_with = USA
+					has_war_with = TEX
+				}
+				NOT = {
+					country_exists = GER
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_naval_bombers"
+			add_tech_bonus = {
+				name = FRA_naval_bombers
+				bonus = 1
+				uses = 1
+				category = naval_bomber
+			}
+		}
+	}
+	focus = {
+		id = FRA_Phalanstere_internationale
+		icon = GFX_goal_FRA_phalanstere
+		cost = 6.00
+		prerequisite = {
+			focus = FRA_Host_the_Internationale
+		}
+		x = 0
+		y = 1
+		relative_position_id = FRA_Host_the_Internationale
+			available = {
+				NOT = { has_war_with = GER }
+			}
+			ai_will_do = {
+				factor = 1000
+			}
+			completion_reward = {
+				log = "[GetDateText]: [Root.GetName]: Focus FRA_Phalanstere_internationale"
+				add_to_tech_sharing_group = phalanstere_research
+				set_global_flag = FRA_created_phalanstere
+				set_global_flag = scientific_phalanstere
+				add_tech_bonus = {
+					name = FRA_Phalanstere_internationale
+					bonus = 1
+					uses = 1
+					category = construction_tech
+				}
+				if = {
+					limit = {
+						ENG = {
+							has_socialist_government = yes
+							is_in_faction_with = FRA
+						}
+					}
+					ENG = { 
+						country_event = comfrance.127 
+						country_event = comfrance.128
+					}
+				}
+			}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+	#######################################################
+	#############           公社经济           #############
+	#######################################################
+	focus = {
+		id = FRA_eco_direction
+		icon = GFX_goal_FRA_syndicate_of_production
+		cost = 0
+		x = 0
+		y = 0
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_eco_direction"
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = FRA_amenagement
+		icon = GFX_BBR_land_redistribution
+		cost = 5
+		prerequisite = {
+			focus = FRA_orth_syndicalism
+			focus = FRA_Industrialisation
+			focus = FRA_war_eco_agri
+			focus = FRA_cooperatives
+		}
+		x = 0
+		y = 2
+		relative_position_id = FRA_eco_direction
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_amenagement"
+			add_ideas = FRA_amenagement_idea
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_orth_syndicalism
+		icon = GFX_goal_FRA_cgt_mandate
+		cost = 0
+		prerequisite = {
+			focus = FRA_eco_direction
+		}
+		mutually_exclusive = {
+			focus = FRA_Industrialisation
+			focus = FRA_war_eco_agri
+			focus = FRA_cooperatives
+		}
+		x = -7
+		y = 1
+		relative_position_id = FRA_eco_direction
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_country_flag = ECO_TRAV
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_orth_syndicalism"
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_Industrialisation
+		icon = GFX_goal_CAN_We_Need_Industry
+		cost = 0
+		prerequisite = {
+			focus = FRA_eco_direction
+		}
+		mutually_exclusive = {
+			focus = FRA_orth_syndicalism
+			focus = FRA_war_eco_agri
+			focus = FRA_cooperatives
+		}
+		x = -3
+		y = 1
+		relative_position_id = FRA_eco_direction
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_country_flag = ECO_JACO
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_Industrialisation"
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_ideas = FRA_industralization_idea
+		}
+	}
+	focus = {
+		id = FRA_war_eco_agri
+		icon = GFX_goal_FRA_worker_peasant_militias
+		cost = 0
+		prerequisite = {
+			focus = FRA_eco_direction
+		}
+		mutually_exclusive = {
+			focus = FRA_orth_syndicalism
+			focus = FRA_Industrialisation
+			focus = FRA_cooperatives
+		}
+		x = 3
+		y = 1
+		relative_position_id = FRA_eco_direction
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_country_flag = ECO_SORE
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_war_eco_agri"
+			add_ideas = FRA_war_eco_agri_idea
+		}
+	}
+	focus = {
+		id = FRA_cooperatives
+		icon = GFX_goal_FRA_worker_peasant_collab
+		cost = 0
+		prerequisite = {
+			focus = FRA_eco_direction
+		}
+		mutually_exclusive = {
+			focus = FRA_orth_syndicalism
+			focus = FRA_Industrialisation
+			focus = FRA_war_eco_agri
+		}
+		x = 7
+		y = 1
+		relative_position_id = FRA_eco_direction
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			has_country_flag = ECO_ANAR
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_cooperatives"
+			add_stability = 0.05
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_office_des_chemins_de_fer
+		icon = GFX_focus_BEL_engine_of_the_economy
+		cost = 4
+
+		available = {
+			has_full_control_of_state = 16 #Ile de France
+			has_full_control_of_state = 19 #Aquitaine
+			has_full_control_of_state = 20 #Lyonnais
+			has_full_control_of_state = 21 #Provence
+			has_full_control_of_state = 27 #Burgundy
+			has_full_control_of_state = 785 #Lorraine
+			has_full_control_of_state = 983 #Brittany
+		}
+		prerequisite = {
+			focus = FRA_amenagement
+		}
+		relative_position_id = FRA_amenagement
+			
+		
+		x = 0
+		y = 1
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_office_des_chemins_de_fer"
+			every_core_state = {
+				display_individual_scopes = yes
+				random_select_amount = 4
+				limit = {
+					is_owned_and_controlled_by = ROOT
+					free_building_slots = { building = infrastructure size > 0 }
+					FRA_is_autoroute_state = no
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			build_railway = { #Paris to Lille
+				level = 1
+				start_province = 11506
+				target_province = 11483
+			}
+			build_railway = { #Paris to Nancy
+				level = 1
+				start_province = 11506
+				target_province = 11516
+			}
+			build_railway = { #Paris to Nantes
+				level = 1
+				start_province = 11506
+				target_province = 11465
+			}
+			build_railway = { #Paris to Bordeaux
+				level = 1
+				start_province = 11506
+				target_province = 9737
+			}
+			build_railway = { #Paris to Toulon
+				level = 1
+				start_province = 11506
+				target_province = 911
+			}
+			27 = {
+				add_building_construction = {
+					type = supply_node
+					level = 1
+					province = { id = 9658 }
+					instant_build = yes
+				}
+				add_victory_points = {
+					province = 9658
+					value = 1
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			add_tech_bonus = {
+				name = FRA_office_des_chemins_de_fer
+				ahead_reduction = 1.5
+				bonus = 0.5
+				uses = 1
+				category = train_tech
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_voluntary_association
+		icon = GFX_focus_ARG_no_gods_no_masters
+		cost = 4
+
+		relative_position_id = FRA_cooperatives
+		x = -1
+		y = 1
+
+		
+		prerequisite = {
+			focus = FRA_cooperatives
+		}
+	
+
+		ai_will_do = { factor = 80 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_voluntary_association"
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = tooltip_add_dynmod
+					DYNMOD = FRA_voluntary_association_modifier
+				}
+				add_dynamic_modifier = { modifier = FRA_voluntary_association_modifier }
+			}
+			add_to_variable = {
+				FRA_eco_political_advisor_cost_factor = 0.2
+				tooltip =  pp_gain_tooltip
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = tooltip_increases_focus_effects
+			
+			custom_effect_tooltip = {
+				localization_key = tooltip_yellow_text
+				TEXT = FRA_consumer_cooperatives
+			}
+			custom_effect_tooltip = {
+				localization_key = tooltip_yellow_text
+				TEXT = FRA_support_workers_initiatives
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	
+	focus = {
+		id = FRA_support_workers_initiatives
+		icon = GFX_goal_workers_for_business
+		cost = 4
+
+		relative_position_id = FRA_office_des_chemins_de_fer
+		x = 0
+		y = 1
+
+		prerequisite = {
+			focus = FRA_office_des_chemins_de_fer
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 10
+				has_completed_focus = FRA_voluntary_association
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_support_workers_initiatives"
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			if = {
+				limit = { has_completed_focus = FRA_voluntary_association }
+				add_one_random_civilian_factory = yes
+			    add_ideas = FRA_autonomous_communes_default
+			}
+			else_if = {
+			    add_one_random_civilian_factory = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_consumer_cooperatives
+		icon = GFX_goal_generic_consumer_goods
+		cost = 4
+
+		relative_position_id = FRA_support_workers_initiatives
+		x = 1
+		y = 1
+
+		prerequisite = {
+			focus = FRA_support_workers_initiatives
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 10
+				has_completed_focus = FRA_voluntary_association
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_consumer_cooperatives"
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			if = {
+				limit = { has_idea = FRA_autonomous_communes_default }
+				custom_effect_tooltip = tooltip_white_line
+				swap_ideas = {
+					remove_idea = FRA_autonomous_communes_default
+					add_idea = FRA_autonomous_communes_upgraded
+				}
+			}
+			else = {
+				limit = {
+					NOT = { has_completed_focus = FRA_modernisation_and_cartelisation }
+					NOT = { has_completed_focus = FRA_militarisation_of_the_proletariat }
+					NOT = { has_completed_focus = FRA_embrace_planism }
+				}
+			add_one_random_civilian_factory = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_garden_city_movement
+		icon = GFX_goal_FRA_paris
+		cost = 4
+
+		relative_position_id = FRA_office_des_chemins_de_fer
+		x = -4
+		y = 1
+
+		available = {
+			controls_state = 16 #Ile de France
+			controls_state = 20 #Lyonnais
+			controls_state = 21 #Provence
+			controls_state = 27 #Burgundy
+			controls_state = 32 #Rhone
+			controls_state = 33 #Orleanais
+		}
+
+		prerequisite = {
+			focus = FRA_office_des_chemins_de_fer
+		}
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_garden_city_movement"
+			add_political_power = 50
+			add_stability = 0.05
+			16 = { add_dynamic_modifier = { modifier = FRA_city_of_lights } }
+			every_core_state = {
+				display_individual_scopes = yes
+				limit = {
+					is_owned_and_controlled_by = ROOT
+					FRA_is_autoroute_state = yes
+					NOT = { state = 16 } #Ile de France
+				}
+				increase_state_category_by_one_level = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_close_bureaucratic_loopholes
+		icon = GFX_focus_AUS_lawmaking_leniency
+		cost = 4
+
+		relative_position_id = FRA_garden_city_movement
+		x = 0
+		y = 3
+
+		
+		prerequisite = {
+			focus = FRA_maximise_production_capacity
+		}
+		prerequisite = {
+			focus = FRA_autoroutes
+		}
+		mutually_exclusive = {
+			focus = FRA_syndical_consolidation
+		}
+
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 0
+				NOT = { has_completed_focus = FRA_new_hydroelectric_dams }
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_close_bureaucratic_loopholes"
+			remove_ideas = FRA_les_grand_travaux
+			if = {
+				limit = { has_completed_focus = FRA_voluntary_association }
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_voluntary_association_modifier
+				}
+			}
+			else_if = {
+				limit = { has_completed_focus = FRA_modernisation_and_cartelisation }
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_modernisation_and_cartelisation_modifier
+				}
+			}
+			else_if = {
+				limit = { has_completed_focus = FRA_militarisation_of_the_proletariat }
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_militarisation_of_the_proletariat_modifier
+				}
+			}
+			else_if = {
+				limit = { has_completed_focus = FRA_embrace_planism }
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_planism_modifier
+				}
+			}
+			else = {
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_four_dynmods
+					DYNMOD1 = FRA_voluntary_association_modifier
+					DYNMOD2 = FRA_modernisation_and_cartelisation_modifier
+					DYNMOD3 = FRA_militarisation_of_the_proletariat_modifier
+					DYNMOD4 = FRA_planism_modifier
+				}
+			}
+			add_to_variable = {
+				FRA_eco_industrial_capacity_factory = 0.02
+				tooltip = industrial_capacity_factory_tooltip
+			}
+			add_to_variable = {
+				FRA_eco_production_factory_efficiency_gain_factor = 0.05
+				tooltip = production_factory_efficiency_gain_factor_tooltip
+			}
+			add_to_variable = {
+				FRA_eco_production_factory_start_efficiency_factor = 0.05
+				tooltip = production_factory_start_efficiency_factor_tooltip
+			}
+			custom_effect_tooltip = tooltip_white_line
+			add_tech_bonus = {
+				name = FRA_close_bureaucratic_loopholes
+				ahead_reduction = 2
+				bonus = 1.0
+				uses = 1
+				category = cat_production
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_modernisation_and_cartelisation
+		icon = GFX_focus_SOV_merge_plants
+		cost = 4
+
+		relative_position_id = FRA_war_eco_agri
+		x = 2
+		y = 2
+
+		
+		prerequisite = {
+			focus = FRA_war_eco_agri
+		}
+		
+
+		ai_will_do = { factor = 80 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_modernisation_and_cartelisation"
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = tooltip_add_dynmod
+					DYNMOD = FRA_modernisation_and_cartelisation_modifier
+				}
+				add_dynamic_modifier = { modifier = FRA_modernisation_and_cartelisation_modifier }
+			}
+			add_to_variable = {
+				FRA_eco_production_speed_industrial_complex_factor = 0.1
+				tooltip = industrial_complex_construction_speed_tooltip
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = tooltip_increases_focus_effects
+			custom_effect_tooltip = {
+				localization_key = tooltip_yellow_text
+				TEXT = FRA_embrace_chain_production
+			}
+			custom_effect_tooltip = {
+				localization_key = tooltip_yellow_text
+				TEXT = FRA_mass_application_of_pre_stressed_concrete
+			}
+			custom_effect_tooltip = {
+				localization_key = tooltip_yellow_text
+				TEXT = FRA_develop_the_rhone_valley
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_embrace_chain_production
+		icon = GFX_goal_generic_design_equipment_standards
+		cost = 4
+
+		relative_position_id = FRA_office_des_chemins_de_fer
+		x = -3
+		y = 2
+
+		prerequisite = {
+			focus = FRA_mass_application_of_pre_stressed_concrete
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 10
+				has_completed_focus = FRA_militarisation_of_the_proletariat
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_embrace_chain_production"
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			custom_effect_tooltip = tooltip_white_line
+			add_tech_bonus = {
+				name = FRA_embrace_chain_production
+				bonus = 1
+				uses = 1
+				category = cat_production
+			}
+			if = {
+				limit = { has_completed_focus = FRA_modernisation_and_cartelisation }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_extra_effect_from_focus_completion
+					FOCUS = FRA_modernisation_and_cartelisation
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_modernisation_and_cartelisation_modifier
+				}
+				add_to_variable = {
+					FRA_eco_industrial_capacity_factory = 0.05
+					tooltip = industrial_capacity_factory_tooltip
+				}
+				add_to_variable = {
+					FRA_eco_industrial_capacity_dockyard = 0.05
+					tooltip = industrial_capacity_dockyard_tooltip
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_completed_focus = FRA_voluntary_association }
+					NOT = { has_completed_focus = FRA_militarisation_of_the_proletariat }
+					NOT = { has_completed_focus = FRA_embrace_planism }
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_focus_completed
+					FOCUS = FRA_modernisation_and_cartelisation
+				}
+				effect_tooltip = {
+					custom_effect_tooltip = {
+						localization_key = tooltip_modify_dynmod
+						DYNMOD = FRA_modernisation_and_cartelisation_modifier
+					}
+					add_to_variable = {
+						FRA_eco_industrial_capacity_factory = 0.05
+						tooltip = industrial_capacity_factory_tooltip
+					}
+					add_to_variable = {
+						FRA_eco_industrial_capacity_dockyard = 0.05
+						tooltip = industrial_capacity_dockyard_tooltip
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_mass_application_of_pre_stressed_concrete
+		icon = GFX_goal_generic_construction
+		cost = 4
+
+		relative_position_id = FRA_office_des_chemins_de_fer
+		x = -2
+		y = 1
+
+		prerequisite = {
+			focus = FRA_office_des_chemins_de_fer
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 10
+				has_completed_focus = FRA_militarisation_of_the_proletariat
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_mass_application_of_pre_stressed_concrete"
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			custom_effect_tooltip = tooltip_white_line
+			add_tech_bonus = {
+				name = FRA_embrace_chain_production
+				bonus = 1
+				uses = 1
+				category = construction_tech
+			}
+			if = {
+				limit = { has_completed_focus = FRA_modernisation_and_cartelisation }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_extra_effect_from_focus_completion
+					FOCUS = FRA_modernisation_and_cartelisation
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_modernisation_and_cartelisation_modifier
+				}
+				add_to_variable = {
+					FRA_eco_production_speed_industrial_complex_factor = 0.1
+					tooltip = industrial_complex_construction_speed_tooltip
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_completed_focus = FRA_voluntary_association }
+					NOT = { has_completed_focus = FRA_militarisation_of_the_proletariat }
+					NOT = { has_completed_focus = FRA_embrace_planism }
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_focus_completed
+					FOCUS = FRA_modernisation_and_cartelisation
+				}
+				effect_tooltip = {
+					custom_effect_tooltip = {
+						localization_key = tooltip_modify_dynmod
+						DYNMOD = FRA_modernisation_and_cartelisation_modifier
+					}
+					add_to_variable = {
+						FRA_eco_production_speed_industrial_complex_factor = 0.1
+						tooltip = industrial_complex_construction_speed_tooltip
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_develop_the_rhone_valley
+		icon = GFX_focus_generic_industry_3
+		cost = 4
+
+		relative_position_id = FRA_mass_application_of_pre_stressed_concrete
+		x = 0
+		y = 2
+
+		prerequisite = {
+			focus = FRA_embrace_chain_production
+		}
+		prerequisite = {
+			focus = FRA_mass_application_of_pre_stressed_concrete
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 10
+				has_completed_focus = FRA_modernisation_and_cartelisation
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_develop_the_rhone_valley"
+			20 = { prioritize_state = yes } #Lyonnais
+			add_one_random_civilian_factory = yes
+			21 = { prioritize_state_override_previous = yes } #Provence
+			add_one_random_civilian_factory = yes
+			32 = { prioritize_state_override_previous = yes } #Rhône
+			add_one_random_civilian_factory = yes
+			if = {
+				limit = { has_completed_focus = FRA_modernisation_and_cartelisation }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_extra_effect_from_focus_completion
+					FOCUS = FRA_modernisation_and_cartelisation
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_modernisation_and_cartelisation_modifier
+				}
+				add_to_variable = {
+					FRA_eco_line_change_production_efficiency_factor = 0.1
+					tooltip = line_change_production_efficiency_factor_tooltip
+				}
+				add_to_variable = {
+					FRA_eco_production_factory_start_efficiency_factor = 0.05
+					tooltip = production_factory_start_efficiency_factor_tooltip
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_completed_focus = FRA_voluntary_association }
+					NOT = { has_completed_focus = FRA_militarisation_of_the_proletariat }
+					NOT = { has_completed_focus = FRA_embrace_planism }
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_focus_completed
+					FOCUS = FRA_modernisation_and_cartelisation
+				}
+				effect_tooltip = {
+					custom_effect_tooltip = {
+						localization_key = tooltip_modify_dynmod
+						DYNMOD = FRA_modernisation_and_cartelisation_modifier
+					}
+					add_to_variable = {
+						FRA_eco_line_change_production_efficiency_factor = 0.1
+						tooltip = line_change_production_efficiency_factor_tooltip
+					}
+					add_to_variable = {
+						FRA_eco_production_factory_start_efficiency_factor = 0.05
+						tooltip = production_factory_start_efficiency_factor_tooltip
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_voice_of_the_people
+		icon = GFX_EGY_Radio_Free_Cairo
+		cost = 4
+
+		relative_position_id = FRA_office_des_chemins_de_fer
+		x = -1
+		y = 2
+
+		prerequisite = {
+			focus = FRA_office_des_chemins_de_fer
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				GER = { has_completed_focus = GER_buying_time_with_spies }
+			}
+			modifier = {
+				factor = 500
+				has_war = yes
+				has_manpower < 100000 #PP to get conscription up
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_voice_of_the_people"
+			add_political_power = 75
+			add_war_support = 0.05
+			add_stability = 0.05
+			set_temp_variable = { ideology_change_var = 0.05 }
+			change_ruling_party_popularity = yes
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = FRA_point_du_jour_studios
+		icon = GFX_goal_generic_propaganda_film
+		cost = 4
+
+		relative_position_id = FRA_voice_of_the_people
+		x = 1
+		y = 1
+
+		prerequisite = {
+			focus = FRA_voice_of_the_people
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				GER = { has_completed_focus = GER_buying_time_with_spies }
+			}
+			modifier = {
+				factor = 500
+				has_war = yes
+				has_manpower < 100000 #manpower necessary
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_point_du_jour_studios"
+			
+			
+				
+				add_manpower = 25000
+				add_war_support = 0.05
+				add_stability = 0.05
+				set_temp_variable = { ideology_change_var = 0.05 }
+				change_ruling_party_popularity = yes
+				
+			
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_build_the_autoroutes
+		icon = GFX_GRU_autobahnen_focus
+		cost = 4
+
+		available = {
+			has_full_control_of_state = 16
+			has_full_control_of_state = 20
+			has_full_control_of_state = 21
+			has_full_control_of_state = 27
+			has_full_control_of_state = 32
+			has_full_control_of_state = 33
+		}
+		prerequisite = {
+			focus = FRA_chemins_de_fer
+		}
+		relative_position_id = FRA_office_des_chemins_de_fer
+		x = -5
+		y = 2
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_build_the_autoroutes"
+			every_core_state = {
+				display_individual_scopes = yes
+				limit = {
+					is_owned_and_controlled_by = ROOT
+					FRA_is_autoroute_state = yes
+				}
+				set_building_level = { type = infrastructure level = 5 }
+			}
+			custom_effect_tooltip = tooltip_white_line
+			add_ideas = FRA_road_construction_efforts
+				
+
+			
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_militarisation_of_the_proletariat
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		cost = 4
+
+		relative_position_id = FRA_Industrialisation
+		x = -2
+		y = 2
+
+		
+		prerequisite = {
+			focus = FRA_Industrialisation
+		}
+		
+
+		ai_will_do = { factor = 80 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_militarisation_of_the_proletariat"
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = tooltip_add_dynmod
+					DYNMOD = FRA_militarisation_of_the_proletariat_modifier
+				}
+				add_dynamic_modifier = { modifier = FRA_militarisation_of_the_proletariat_modifier }
+			}
+			add_to_variable = {
+				FRA_eco_production_speed_arms_factory_factor = 0.1
+				tooltip = arms_factory_construction_speed_tooltip
+			}
+			add_to_variable = {
+				FRA_eco_production_speed_dockyard_factor = 0.05
+				tooltip = dockyard_construction_speed_tooltip
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = tooltip_increases_focus_effects
+			custom_effect_tooltip = {
+				localization_key = tooltip_yellow_text
+				TEXT = FRA_second_wave_of_mechanisation
+			}
+			custom_effect_tooltip = {
+				localization_key = tooltip_yellow_text
+				TEXT = FRA_large_scale_rural_projects
+			}
+			custom_effect_tooltip = {
+				localization_key = tooltip_yellow_text
+				TEXT = FRA_communal_waterworks
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_second_wave_of_mechanisation
+		icon = GFX_focus_generic_agriculture
+		cost = 4
+
+		relative_position_id = FRA_office_des_chemins_de_fer
+		x = 4
+		y = 1
+
+		available = {
+			controls_state = 14 #Upper Brittany
+			controls_state = 15 #Normandy
+			controls_state = 18 #Champagne
+			controls_state = 23 #Poitou
+			controls_state = 24 #Picardy
+			controls_state = 785 #Lorraine
+		}
+
+		prerequisite = {
+focus = FRA_office_des_chemins_de_fer
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 10
+				has_completed_focus = FRA_militarisation_of_the_proletariat
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_second_wave_of_mechanisation"
+			add_ideas = FRA_second_wave_of_mechanisation_idea
+				
+				
+			
+			custom_effect_tooltip = tooltip_white_line
+			every_core_state = {
+				display_individual_scopes = yes
+				limit = {
+					is_owned_and_controlled_by = ROOT
+					FRA_is_mechanisation_state = yes
+				}
+				increase_state_category_by_one_level = yes
+			}
+			if = {
+				limit = { has_completed_focus = FRA_militarisation_of_the_proletariat }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_extra_effect_from_focus_completion
+					FOCUS = FRA_militarisation_of_the_proletariat
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_militarisation_of_the_proletariat_modifier
+				}
+				add_to_variable = {
+					FRA_eco_conscription = 0.01
+					tooltip = conscription_tooltip
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_completed_focus = FRA_voluntary_association }
+					NOT = { has_completed_focus = FRA_modernisation_and_cartelisation }
+					NOT = { has_completed_focus = FRA_embrace_planism }
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_focus_completed
+					FOCUS = FRA_militarisation_of_the_proletariat
+				}
+				effect_tooltip = {
+					custom_effect_tooltip = {
+						localization_key = tooltip_modify_dynmod
+						DYNMOD = FRA_militarisation_of_the_proletariat_modifier
+					}
+					add_to_variable = {
+						FRA_eco_conscription = 0.01
+						tooltip = conscription_tooltip
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_large_scale_rural_projects
+		icon = GFX_focus_generic_land_reclamation
+		cost = 4
+
+		relative_position_id = FRA_second_wave_of_mechanisation
+		x = -1
+		y = 1
+
+		available = {
+			controls_state = 25 #Limousin
+			controls_state = 26 #Auvergne
+			controls_state = 30 #Maine
+			controls_state = 763 #Alpes
+			controls_state = 983 #Brittany
+		}
+
+		prerequisite = {
+			focus = FRA_second_wave_of_mechanisation
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 10
+				has_completed_focus = FRA_militarisation_of_the_proletariat
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_large_scale_rural_projects"
+			add_ideas = FRA_large_scale_rural_projects_idea
+				
+				
+			
+			custom_effect_tooltip = tooltip_white_line
+			every_core_state = {
+				display_individual_scopes = yes
+				limit = {
+					is_owned_and_controlled_by = ROOT
+					FRA_is_rural_project_state = yes
+				}
+				increase_state_category_by_one_level = yes
+			}
+			if = {
+				limit = { has_completed_focus = FRA_militarisation_of_the_proletariat }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_extra_effect_from_focus_completion
+					FOCUS = FRA_militarisation_of_the_proletariat
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_militarisation_of_the_proletariat_modifier
+				}
+				add_to_variable = {
+					FRA_eco_production_speed_arms_factory_factor = 0.05
+					tooltip = arms_factory_construction_speed_tooltip
+				}
+				add_to_variable = {
+					FRA_eco_production_speed_dockyard_factor = 0.05
+					tooltip = dockyard_construction_speed_tooltip
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_completed_focus = FRA_voluntary_association }
+					NOT = { has_completed_focus = FRA_modernisation_and_cartelisation }
+					NOT = { has_completed_focus = FRA_embrace_planism }
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_focus_completed
+					FOCUS = FRA_militarisation_of_the_proletariat
+				}
+				effect_tooltip = {
+					custom_effect_tooltip = {
+						localization_key = tooltip_modify_dynmod
+						DYNMOD = FRA_militarisation_of_the_proletariat_modifier
+					}
+					add_to_variable = {
+						FRA_eco_production_speed_arms_factory_factor = 0.05
+						tooltip = arms_factory_construction_speed_tooltip
+					}
+					add_to_variable = {
+						FRA_eco_production_speed_dockyard_factor = 0.05
+						tooltip = dockyard_construction_speed_tooltip
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_communal_waterworks
+		icon = GFX_goal_PAL_Irrigation_Program
+		cost = 4
+
+		relative_position_id = FRA_second_wave_of_mechanisation
+		x = 1
+		y = 1
+
+		available = {
+			controls_state = 17 #Pas-de-Calais
+			controls_state = 22 #Languedoc
+			controls_state = 31 #Garonne
+			controls_state = 817 #Roussillon
+			controls_state = 984 #Pyrenees
+		}
+
+		prerequisite = {
+			focus = FRA_second_wave_of_mechanisation
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 10
+				has_completed_focus = FRA_militarisation_of_the_proletariat
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_communal_waterworks"
+			add_ideas = FRA_communal_waterworks_idea
+
+
+			
+			custom_effect_tooltip = tooltip_white_line
+			every_core_state = {
+				display_individual_scopes = yes
+				limit = {
+					is_owned_and_controlled_by = ROOT
+					FRA_is_waterworks_state = yes
+				}
+				increase_state_category_by_one_level = yes
+			}
+			if = {
+				limit = { has_completed_focus = FRA_militarisation_of_the_proletariat }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_extra_effect_from_focus_completion
+					FOCUS = FRA_militarisation_of_the_proletariat
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_militarisation_of_the_proletariat_modifier
+				}
+				add_to_variable = {
+					FRA_eco_production_speed_arms_factory_factor = 0.05
+					tooltip = arms_factory_construction_speed_tooltip
+				}
+				add_to_variable = {
+					FRA_eco_production_speed_dockyard_factor = 0.05
+					tooltip = dockyard_construction_speed_tooltip
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_completed_focus = FRA_voluntary_association }
+					NOT = { has_completed_focus = FRA_modernisation_and_cartelisation }
+					NOT = { has_completed_focus = FRA_embrace_planism }
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_focus_completed
+					FOCUS = FRA_militarisation_of_the_proletariat
+				}
+				effect_tooltip = {
+					custom_effect_tooltip = {
+						localization_key = tooltip_modify_dynmod
+						DYNMOD = FRA_militarisation_of_the_proletariat_modifier
+					}
+					add_to_variable = {
+						FRA_eco_production_speed_arms_factory_factor = 0.05
+						tooltip = arms_factory_construction_speed_tooltip
+					}
+					add_to_variable = {
+						FRA_eco_production_speed_dockyard_factor = 0.05
+						tooltip = dockyard_construction_speed_tooltip
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_ploughshares_into_swords
+		icon = GFX_focus_ITA_peasants_rise
+		cost = 4
+
+		relative_position_id = FRA_second_wave_of_mechanisation
+		x = 0
+		y = 2
+
+		
+
+		prerequisite = {
+			focus = FRA_large_scale_rural_projects
+		}
+		prerequisite = {
+			focus = FRA_communal_waterworks
+		}
+
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_ploughshares_into_swords"
+			add_one_random_military_factory = yes
+			add_one_random_military_factory = yes
+			add_one_random_military_factory = yes
+			custom_effect_tooltip = tooltip_white_line
+			add_ideas = FRA_ploughshares_into_swords_idea
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_new_hydroelectric_dams
+		icon = GFX_focus_generic_hydroelectric_energy
+		cost = 4
+
+		relative_position_id = FRA_office_des_chemins_de_fer
+		x = 6
+		y = 3
+
+		available = {
+			has_full_control_of_state = 26 #Auvergne
+			has_full_control_of_state = 763 #Alpes
+			if = {
+				limit = { owns_state = 735 } #Savoy
+				has_full_control_of_state = 735
+			}
+			if = {
+				limit = { owns_state = 943 } #Upper Savoy
+				has_full_control_of_state = 943
+			}
+		}
+
+		prerequisite = {
+			focus = FRA_hydroelectricity
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { owns_state = 735 } #Savoy
+			}
+			modifier = {
+				factor = 0
+				NOT = { owns_state = 943 } #Upper Savoy
+				OR = {
+					has_global_flag = can_demand_romandy
+					NOT = { SWI = { has_completed_focus = SWI_peace_at_last } }
+				}
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_new_hydroelectric_dams"
+			26 = {
+				add_building_construction = {
+					type = dam
+					level = 1
+					province = 3770
+					instant_build = yes
+				}
+			}
+			763 = {
+				add_building_construction = {
+					type = dam
+					level = 1
+					province = 3764
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 735 } #Savoy
+					NOT = { owns_state = 943 } #Upper Savoy
+				}
+				
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = FRA_will_build_in_savoy_if_owned
+				custom_effect_tooltip = FRA_will_build_in_upper_savoy_if_owned
+			}
+			else_if = {
+				limit = { NOT = { owns_state = 735 } } #Savoy
+				943 = {
+					add_building_construction = {
+						type = dam
+						level = 1
+						province = 778
+						instant_build = yes
+					}
+				}
+				
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = FRA_will_build_in_savoy_if_owned
+			}
+			else_if = {
+				limit = { NOT = { owns_state = 943 } } #Upper Savoy
+				735 = {
+					add_building_construction = {
+						type = dam
+						level = 1
+						province = 6609
+						instant_build = yes
+					}
+				}
+				
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = FRA_will_build_in_upper_savoy_if_owned
+			}
+			else = {
+				735 = {
+					add_building_construction = {
+						type = dam
+						level = 1
+						province = 6609
+						instant_build = yes
+					}
+				}
+				943 = {
+					add_building_construction = {
+						type = dam
+						level = 1
+						province = 778
+						instant_build = yes
+					}
+				}
+				
+			}
+			custom_effect_tooltip = tooltip_white_line
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_syndical_consolidation
+		icon = GFX_goal_syndicalist_workers
+		cost = 4
+
+		relative_position_id = FRA_close_bureaucratic_loopholes
+		x = 8
+		y = 0
+
+		
+		prerequisite = {
+			focus = FRA_new_hydroelectric_dams
+		}
+		prerequisite = {
+			focus = FRA_ploughshares_into_swords
+		}
+		mutually_exclusive = {
+			focus = FRA_close_bureaucratic_loopholes
+		}
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_syndical_consolidation"
+			remove_ideas = FRA_les_grand_travaux
+			if = {
+				limit = { has_completed_focus = FRA_voluntary_association }
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_voluntary_association_modifier
+				}
+			}
+			else_if = {
+				limit = { has_completed_focus = FRA_modernisation_and_cartelisation }
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_modernisation_and_cartelisation_modifier
+				}
+			}
+			else_if = {
+				limit = { has_completed_focus = FRA_militarisation_of_the_proletariat }
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_militarisation_of_the_proletariat_modifier
+				}
+			}
+			else_if = {
+				limit = { has_completed_focus = FRA_embrace_planism }
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_planism_modifier
+				}
+			}
+			else = {
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_four_dynmods
+					DYNMOD1 = FRA_voluntary_association_modifier
+					DYNMOD2 = FRA_modernisation_and_cartelisation_modifier
+					DYNMOD3 = FRA_militarisation_of_the_proletariat_modifier
+					DYNMOD4 = FRA_planism_modifier
+				}
+			}
+			add_to_variable = {
+				FRA_eco_production_factory_max_efficiency_factor = 0.05
+				tooltip = production_factory_max_efficiency_factor_tooltip
+			}
+			add_to_variable = {
+				FRA_eco_line_change_production_efficiency_factor = 0.1
+				tooltip = line_change_production_efficiency_factor_tooltip
+			}
+			custom_effect_tooltip = tooltip_white_line
+			add_tech_bonus = {
+				name = FRA_syndical_consolidation
+				ahead_reduction = 2
+				bonus = 1.0
+				uses = 1
+				category = construction_tech
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_embrace_planism
+		icon = GFX_goal_SYR_Stop_Jewish_Settlers
+		cost = 4
+
+		relative_position_id = FRA_orth_syndicalism
+		x = -1
+		y = 1
+
+		
+		prerequisite = {
+			focus = FRA_orth_syndicalism
+		}
+		
+
+		ai_will_do = { factor = 80 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_embrace_planism"
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = tooltip_add_dynmod
+					DYNMOD = FRA_planism_modifier
+				}
+				add_dynamic_modifier = { modifier = FRA_planism_modifier }
+			}
+			add_to_variable = {
+				FRA_eco_production_factory_max_efficiency_factor = 0.05
+				tooltip = production_factory_max_efficiency_factor_tooltip
+			}
+			add_to_variable = {
+				FRA_eco_production_factory_efficiency_gain_factor = 0.05
+				tooltip = production_factory_efficiency_gain_factor_tooltip
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = tooltip_increases_focus_effects
+			custom_effect_tooltip = {
+				localization_key = tooltip_yellow_text
+				TEXT = FRA_expand_manufacture_darmes_de_tulle
+			}
+			custom_effect_tooltip = {
+				localization_key = tooltip_yellow_text
+				TEXT = FRA_directorate_for_arms_production
+			}
+			custom_effect_tooltip = {
+				localization_key = tooltip_yellow_text
+				TEXT = FRA_maximise_production_capacity
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_expand_manufacture_darmes_de_tulle
+		icon = GFX_goal_Focus_Military_Mobilisation
+		cost = 4
+
+		relative_position_id = FRA_office_des_chemins_de_fer
+		x = 2
+		y = 3
+
+		prerequisite = {
+			focus = FRA_directorate_for_arms_production
+		}
+
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 30
+				has_completed_focus = FRA_embrace_planism
+			}
+			modifier = {
+				factor = 20.5
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+			modifier = {
+				factor = 2.5
+				date > 1939.1.1
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_expand_manufacture_darmes_de_tulle"
+			25 = { prioritize_state = yes } #Limousin
+			add_one_random_military_factory = yes
+			add_one_random_military_factory = yes
+			add_one_random_military_factory = yes
+			if = {
+				limit = { has_completed_focus = FRA_embrace_planism }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_extra_effect_from_focus_completion
+					FOCUS = FRA_embrace_planism
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_planism_modifier
+				}
+				add_to_variable = {
+					FRA_eco_production_factory_max_efficiency_factor = 0.05
+					tooltip = production_factory_max_efficiency_factor_tooltip
+				}
+				add_to_variable = {
+					FRA_eco_production_factory_efficiency_gain_factor = 0.05
+					tooltip = production_factory_efficiency_gain_factor_tooltip
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_completed_focus = FRA_voluntary_association }
+					NOT = { has_completed_focus = FRA_modernisation_and_cartelisation }
+					NOT = { has_completed_focus = FRA_militarisation_of_the_proletariat }
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_focus_completed
+					FOCUS = FRA_embrace_planism
+				}
+				effect_tooltip = {
+					custom_effect_tooltip = {
+						localization_key = tooltip_modify_dynmod
+						DYNMOD = FRA_planism_modifier
+					}
+					add_to_variable = {
+						FRA_eco_production_factory_max_efficiency_factor = 0.05
+						tooltip = production_factory_max_efficiency_factor_tooltip
+					}
+					add_to_variable = {
+						FRA_eco_production_factory_efficiency_gain_factor = 0.05
+						tooltip = production_factory_efficiency_gain_factor_tooltip
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_directorate_for_arms_production
+		icon = GFX_focus_CONGO_copper_cartridges
+		cost = 4
+
+		relative_position_id = FRA_office_des_chemins_de_fer
+		x = 2
+		y = 1
+
+		prerequisite = {
+			focus = FRA_office_des_chemins_de_fer
+		}
+
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 30
+				has_completed_focus = FRA_embrace_planism
+			}
+			modifier = {
+				factor = 20.5
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+			modifier = {
+				factor = 2.5
+				date > 1939.1.1
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_directorate_for_arms_production"
+			add_one_random_military_factory = yes
+			add_one_random_military_factory = yes
+			add_one_random_military_factory = yes
+			if = {
+				limit = { has_completed_focus = FRA_embrace_planism }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_extra_effect_from_focus_completion
+					FOCUS = FRA_embrace_planism
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_planism_modifier
+				}
+				add_to_variable = {
+					FRA_eco_production_factory_max_efficiency_factor = 0.05
+					tooltip = production_factory_max_efficiency_factor_tooltip
+				}
+				add_to_variable = {
+					FRA_eco_production_factory_efficiency_gain_factor = 0.05
+					tooltip = production_factory_efficiency_gain_factor_tooltip
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_completed_focus = FRA_voluntary_association }
+					NOT = { has_completed_focus = FRA_modernisation_and_cartelisation }
+					NOT = { has_completed_focus = FRA_militarisation_of_the_proletariat }
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_focus_completed
+					FOCUS = FRA_embrace_planism
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_planism_modifier
+				}
+				add_to_variable = {
+					FRA_eco_production_factory_max_efficiency_factor = 0.05
+					tooltip = production_factory_max_efficiency_factor_tooltip
+				}
+				add_to_variable = {
+					FRA_eco_production_factory_efficiency_gain_factor = 0.05
+					tooltip = production_factory_efficiency_gain_factor_tooltip
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_maximise_production_capacity
+		icon = GFX_goal_munitions_factories
+		cost = 4
+
+		relative_position_id = FRA_office_des_chemins_de_fer
+		x = -4
+		y = 3
+
+		prerequisite = {
+			focus = FRA_garden_city_movement
+		}
+		prerequisite = {
+
+			focus = FRA_embrace_chain_production
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 30
+				has_completed_focus = FRA_embrace_planism
+			}
+			modifier = {
+				factor = 20.5
+				date > 1937.1.1
+			}
+			modifier = {
+				factor = 2
+				date > 1938.1.1
+			}
+			modifier = {
+				factor = 2.5
+				date > 1939.1.1
+			}
+		}
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_maximise_production_capacity"
+			add_one_random_military_factory = yes
+			add_one_random_military_factory = yes
+			add_one_random_military_factory = yes
+			if = {
+				limit = { has_completed_focus = FRA_embrace_planism }
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_extra_effect_from_focus_completion
+					FOCUS = FRA_embrace_planism
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_planism_modifier
+				}
+				add_to_variable = {
+					FRA_eco_production_factory_max_efficiency_factor = 0.05
+					tooltip = production_factory_max_efficiency_factor_tooltip
+				}
+				add_to_variable = {
+					FRA_eco_production_factory_efficiency_gain_factor = 0.05
+					tooltip = production_factory_efficiency_gain_factor_tooltip
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_completed_focus = FRA_voluntary_association }
+					NOT = { has_completed_focus = FRA_modernisation_and_cartelisation }
+					NOT = { has_completed_focus = FRA_militarisation_of_the_proletariat }
+				}
+				custom_effect_tooltip = tooltip_white_line
+				custom_effect_tooltip = {
+					localization_key = tooltip_if_focus_completed
+					FOCUS = FRA_embrace_planism
+				}
+				custom_effect_tooltip = {
+					localization_key = tooltip_modify_dynmod
+					DYNMOD = FRA_planism_modifier
+				}
+				add_to_variable = {
+					FRA_eco_production_factory_max_efficiency_factor = 0.05
+					tooltip = production_factory_max_efficiency_factor_tooltip
+				}
+				add_to_variable = {
+					FRA_eco_production_factory_efficiency_gain_factor = 0.05
+					tooltip = production_factory_efficiency_gain_factor_tooltip
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_the_working_mans_automobile
+		icon = GFX_focus_GER_wirtschaftswunder
+		cost = 4
+
+		relative_position_id = FRA_close_bureaucratic_loopholes
+		x = 0
+		y = 1
+
+		prerequisite = {
+			focus = FRA_close_bureaucratic_loopholes
+			focus = FRA_syndical_consolidation
+		}
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_the_working_mans_automobile"
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			custom_effect_tooltip = tooltip_white_line
+			add_one_random_military_factory = yes
+			add_one_random_military_factory = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_new_tractor_factories
+		icon = GFX_goal_generic_agriculture2
+		cost = 4
+
+		relative_position_id = FRA_close_bureaucratic_loopholes
+		x = 2
+		y = 1
+
+		prerequisite = {
+			focus = FRA_close_bureaucratic_loopholes
+			focus = FRA_syndical_consolidation
+		}
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_new_tractor_factories"
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			custom_effect_tooltip = tooltip_white_line
+			add_one_random_military_factory = yes
+			add_one_random_military_factory = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_viticulture_of_the_twentieth_century
+		icon = GFX_goal_GEO_wine
+		cost = 4
+
+		relative_position_id = FRA_close_bureaucratic_loopholes
+		x = 4
+		y = 1
+
+		prerequisite = {
+			focus = FRA_close_bureaucratic_loopholes
+			focus = FRA_syndical_consolidation
+		}
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_viticulture_of_the_twentieth_century"
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_expand_the_textile_industry
+		icon = GFX_focus_CHL_enlarge_the_textile_industries
+		cost = 4
+
+		relative_position_id = FRA_syndical_consolidation
+		x = -2
+		y = 1
+
+		prerequisite = {
+			focus = FRA_close_bureaucratic_loopholes
+			focus = FRA_syndical_consolidation
+		}
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_expand_the_textile_industry"
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+			add_one_random_civilian_factory = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	focus = {
+		id = FRA_exploit_the_massif_central
+		icon = GFX_focus_generic_mining_industry
+		cost = 4
+
+		relative_position_id = FRA_syndical_consolidation
+		x = 0
+		y = 1
+
+		available = {
+			controls_State = 16
+			controls_State = 26
+			controls_State = 32
+		}
+
+		prerequisite = {
+			focus = FRA_close_bureaucratic_loopholes
+			focus = FRA_syndical_consolidation
+		}
+
+		ai_will_do = { factor = 5 }
+
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_exploit_the_massif_central"
+			add_resource = {
+				type = oil
+				amount = 2
+				state = 16
+			}
+			add_resource = {
+				type = steel
+				amount = 23
+				state = 26
+			}
+			add_resource = {
+				type = steel
+				amount = 17
+				state = 32
+			}
+			custom_effect_tooltip = tooltip_white_line
+			add_tech_bonus = {
+				name = FRA_exploit_the_massif_central
+				bonus = 0.75
+				uses = 2
+				category = excavation_tech
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+	
+	
+	
+	focus = {
+		id = FRA_plan_prost
+		icon = GFX_goal_FRA_paris_expansion
+		cost = 5
+		prerequisite = {
+			focus = FRA_the_working_mans_automobile
+			focus = FRA_new_tractor_factories
+			focus = FRA_viticulture_of_the_twentieth_century
+			focus = FRA_expand_the_textile_industry
+			focus = FRA_exploit_the_massif_central
+		}
+		
+		x = 0
+		y = 6
+		relative_position_id = FRA_office_des_chemins_de_fer
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_plan_prost"
+			swap_ideas = {
+				remove_idea = FRA_amenagement_idea
+				add_idea = FRA_plan_prost_idea
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_autoroutes
+		icon = GFX_goal_FRA_autoroutes
+		cost = 5
+		prerequisite = {
+			focus = FRA_build_the_autoroutes
+		}
+		x = -6
+		y = 3
+		relative_position_id = FRA_office_des_chemins_de_fer
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_autoroutes"
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_decentralized_industry
+		icon = GFX_goal_FRA_streamlined_bureaucracies
+		cost = 5
+		prerequisite = {
+			focus = FRA_cooperatives
+		}
+		x = 1
+		y = 1
+		relative_position_id = FRA_cooperatives
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_decentralized_industry"
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 3
+			}
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+	}
+	focus = {
+		id = FRA_ruralism
+		icon = GFX_goal_FRA_ruralism
+		cost = 5
+		prerequisite = {
+			focus = FRA_decentralized_industry
+		}
+		x = 2
+		y = 2
+		relative_position_id = FRA_cooperatives
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_ruralism"
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_ideas = FRA_ruralism_idea
+		}
+	}
+	focus = {
+		id = FRA_improve_manage
+		icon = GFX_goal_FRA_communal_statistical_commission
+		cost = 5
+		prerequisite = {
+			focus = FRA_orth_syndicalism
+		}
+		x = 1
+		y = 1
+		relative_position_id = FRA_orth_syndicalism
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_improve_manage"
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_work_design_coop
+		icon = GFX_goal_FRA_organizational_debate
+		cost = 5
+		prerequisite = {
+			focus = FRA_improve_manage
+		}
+		x = 0
+		y = 2
+		relative_position_id = FRA_orth_syndicalism
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_work_design_coop"
+			add_tech_bonus = {
+				name = FRA_work_design_coop
+				bonus = 1
+				uses = 1
+				category = industry
+			}
+		}
+	}
+	focus = {
+		id = FRA_dedication
+		icon = GFX_goal_FRA_prol_econ
+		cost = 5
+		prerequisite = {
+			focus = FRA_Industrialisation
+		}
+		x = 1
+		y = 1
+		relative_position_id = FRA_Industrialisation
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_dedication"
+			add_war_support = 0.05
+			add_ideas = FRA_dedication_idea
+		}
+	}
+	focus = {
+		id = FRA_hydroelectricity
+		icon = GFX_goal_AUS_tauernkraftwerk_hydro_power
+		cost = 5
+		prerequisite = {
+			focus = FRA_office_des_chemins_de_fer
+		}
+		x = 6
+		y = 1
+		relative_position_id = FRA_office_des_chemins_de_fer
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_hydroelectricity"
+			custom_effect_tooltip = FRA_tt_hydroelectricity_decisions
+		}
+	}
+	focus = {
+		id = FRA_chemins_de_fer
+		icon = GFX_goal_ALB_Progress_Train
+		cost = 5
+		prerequisite = {
+			focus = FRA_office_des_chemins_de_fer
+		}
+		x = -6
+		y = 1
+		relative_position_id = FRA_office_des_chemins_de_fer
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_chemins_de_fer"
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_fac_towns
+		icon = GFX_goal_CSA_industrial_unionism
+		cost = 5
+		prerequisite = {
+			focus = FRA_Industrialisation
+		}
+		x = -1
+		y = 1
+		relative_position_id = FRA_Industrialisation
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_fac_towns"
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_inter_coop
+		icon = GFX_goal_FIU_popular_internationalism
+		cost = 5
+		prerequisite = {
+			focus = FRA_Industrialisation
+		}
+		x = 0
+		y = 2
+		relative_position_id = FRA_Industrialisation
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_inter_coop"
+			add_ideas = FRA_inter_coop_idea
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_modern_farms
+		icon = GFX_goal_FRA_farm_outreach
+		cost = 5
+		prerequisite = {
+			focus = FRA_war_eco_agri
+		}
+		x = -1
+		y = 1
+		relative_position_id = FRA_war_eco_agri
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_modern_farms"
+			add_ideas = FRA_modern_farms_idea
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_mass_production
+		icon = GFX_goal_FRA_syndicate_of_consumption
+		cost = 5
+		prerequisite = {
+			focus = FRA_war_eco_agri
+		}
+		x = 1
+		y = 1
+		relative_position_id = FRA_war_eco_agri
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_mass_production"
+			add_ideas = FRA_mass_production_idea
+		}
+	}
+	focus = {
+		id = FRA_war_industry
+		icon = GFX_goal_CSA_military_industrial_complex
+		cost = 5
+		prerequisite = {
+			focus = FRA_modern_farms
+		}
+		prerequisite = {
+			focus = FRA_mass_production
+		}
+		x = 0
+		y = 2
+		relative_position_id = FRA_war_eco_agri
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_war_industry"
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRA_market_socialism
+		icon = GFX_goal_FRA_social_free_market
+		cost = 5
+		prerequisite = {
+			focus = FRA_decentralized_industry
+		}
+		x = 0
+		y = 2
+		relative_position_id = FRA_cooperatives
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_market_socialism"
+			add_ideas = FRA_market_socialism_idea
+		}
+	}
+	focus = {
+		id = FRA_reduce_unemploy
+		icon = GFX_goal_FRA_communal_work_obligations
+		cost = 5
+		prerequisite = {
+			focus = FRA_improve_manage
+		}
+		x = -2
+		y = 2
+		relative_position_id = FRA_orth_syndicalism
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus FRA_reduce_unemploy"
+			add_stability = 0.05
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+}
